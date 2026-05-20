@@ -1,0 +1,28 @@
+app = 'saveit-dl-bot'
+primary_region = 'cdg'
+
+[build]
+
+[env]
+  PORT = "8080"
+  DB_PATH = "/data/saveit.db"
+  CPA_LOCKER_URL = "https://filestrue.com/script_include.php?id=1896917"
+  CPA_REDIRECT_URL = "https://filestrue.com/1896917"
+  FREE_DAILY_LIMIT = "3"
+  REFERRAL_BONUS = "2"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+[mounts]
+  source = "saveit_data"
+  destination = "/data"
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
